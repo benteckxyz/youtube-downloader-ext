@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Downloader</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 380px;
+            min-height: 200px;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background: #0f0f0f;
+            color: #fff;
+        }
+
+        /* ── Header ─────────────────────────────── */
+        .header {
+            padding: 16px 20px;
+            background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header__icon {
+            font-size: 20px;
+        }
+
+        .header__title {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .header__version {
+            margin-left: auto;
+            font-size: 11px;
+            opacity: 0.7;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        /* ── Video Title ─────────────────────────── */
+        .video-title {
+            padding: 12px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .video-title__icon {
+            margin-right: 6px;
+        }
+
+        /* ── Tabs ────────────────────────────────── */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.5);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+        }
+
+        .tab:hover {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .tab.active {
+            color: #FF0000;
+            border-bottom-color: #FF0000;
+        }
+
+        .tab__count {
+            background: rgba(255, 0, 0, 0.15);
+            color: #FF4444;
+            padding: 1px 6px;
+            border-radius: 8px;
+            font-size: 10px;
+            margin-left: 4px;
+        }
+
+        /* ── Stream List ─────────────────────────── */
+        .stream-list {
+            padding: 8px 12px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .stream-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .stream-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+
+        .stream-list.hidden {
+            display: none;
+        }
+
+        .stream-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 6px;
+            transition: all 0.2s;
+        }
+
+        .stream-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 0, 0, 0.2);
+        }
+
+        .stream-item__quality {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            min-width: 65px;
+        }
+
+        .stream-item__meta {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .stream-item__type {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .stream-item__size {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        .stream-item__badge {
+            font-size: 9px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .badge-mp4 {
+            background: rgba(0, 150, 255, 0.15);
+            color: #4EA8FF;
+        }
+
+        .badge-webm {
+            background: rgba(0, 200, 100, 0.15);
+            color: #4ADE80;
+        }
+
+        .badge-m4a {
+            background: rgba(200, 150, 0, 0.15);
+            color: #FBBF24;
+        }
+
+        .badge-av1 {
+            background: rgba(200, 0, 200, 0.15);
+            color: #C084FC;
+        }
+
+        .stream-item__btn {
+            background: #FF0000;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 7px 14px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stream-item__btn:hover {
+            background: #cc0000;
+            box-shadow: 0 2px 8px rgba(255, 0, 0, 0.25);
+        }
+
+        .stream-item__btn:active {
+            transform: scale(0.96);
+        }
+
+        .stream-item__btn svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .stream-item__btn.success {
+            background: #22C55E;
+        }
+
+        /* ── Empty / Not YouTube ──────────────────── */
+        .empty,
+        .not-yt {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .empty__icon,
+        .not-yt__icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .empty__title,
+        .not-yt__title {
+            font-size: 14px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 6px;
+        }
+
+        .empty__desc,
+        .not-yt__desc {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+            line-height: 1.5;
+        }
+
+        /* ── Info note ─────────────────────────────── */
+        .info-note {
+            padding: 8px 20px 12px;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.2);
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .info-note strong {
+            color: rgba(255, 255, 255, 0.35);
+        }
+
+        /* ── Footer ─────────────────────────────────── */
+        .footer {
+            padding: 8px 20px;
+            text-align: center;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.15);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <span class="header__icon">▶️</span>
+        <span class="header__title">YouTube Downloader</span>
+        <span class="header__version">v1.0</span>
+    </div>
+
+    <div id="content"></div>
+
+    <div class="footer">YouTube Video Downloader Extension</div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

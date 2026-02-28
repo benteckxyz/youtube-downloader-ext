@@ -1,0 +1,47 @@
+{
+    "manifest_version": 3,
+    "name": "YouTube Video Downloader",
+    "version": "1.0.0",
+    "description": "Download videos from YouTube with one click — intercept video streams directly",
+    "permissions": [
+        "activeTab",
+        "downloads",
+        "webRequest",
+        "storage"
+    ],
+    "host_permissions": [
+        "*://*.youtube.com/*",
+        "*://*.googlevideo.com/*",
+        "*://*.ytimg.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "*://*.youtube.com/*"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "content.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    }
+}

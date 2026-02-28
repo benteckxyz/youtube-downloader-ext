@@ -1,0 +1,93 @@
+/* YouTube Downloader Content Styles */
+
+/* ── Floating button on player ────────────────────────── */
+.ytdl-floating-btn {
+    position: absolute;
+    bottom: 70px;
+    right: 16px;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #fff;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.html5-video-player:hover .ytdl-floating-btn,
+#movie_player:hover .ytdl-floating-btn {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.ytdl-floating-btn:hover {
+    background: #FF0000;
+    border-color: #FF0000;
+    transform: scale(1.1);
+    box-shadow: 0 4px 16px rgba(255, 0, 0, 0.35);
+}
+
+.ytdl-floating-btn:active {
+    transform: scale(0.95);
+}
+
+/* ── Action bar button ────────────────────────────────── */
+.ytdl-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px;
+    height: 36px;
+    border-radius: 18px;
+    border: none;
+    background: #FF0000;
+    color: #fff;
+    font-family: 'Roboto', -apple-system, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-right: 8px;
+}
+
+.ytdl-action-btn:hover {
+    background: #cc0000;
+    box-shadow: 0 2px 8px rgba(255, 0, 0, 0.3);
+}
+
+.ytdl-action-btn:active {
+    transform: scale(0.97);
+}
+
+.ytdl-action-btn svg {
+    flex-shrink: 0;
+}
+
+/* ── Toast notification ───────────────────────────────── */
+.ytdl-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #323232;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Roboto', sans-serif;
+    z-index: 999999;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.ytdl-toast.show {
+    transform: translateX(-50%) translateY(0);
+}
